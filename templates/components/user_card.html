@@ -1,0 +1,25 @@
+{% load static %}
+<!-- User Card Component -->
+<div class="user-card" id="user-card-{{ suggested_user.id }}">
+    <a href="{% url 'profile' username=suggested_user.username %}" class="user-card-link">
+        <img
+            src="{{ suggested_user.profile.profile_image.url }}"
+            alt="{{ suggested_user.username }}"
+            class="user-card-avatar"
+            loading="lazy"
+        >
+        <div class="user-card-info">
+            <span class="user-card-username">{{ suggested_user.username }}</span>
+            {% if suggested_user.profile.bio %}
+            <span class="user-card-bio">{{ suggested_user.profile.bio|truncatewords:8 }}</span>
+            {% endif %}
+        </div>
+    </a>
+    <button
+        class="btn btn-sm btn-outline follow-btn"
+        data-user-id="{{ suggested_user.id }}"
+        aria-label="Follow {{ suggested_user.username }}"
+    >
+        Follow
+    </button>
+</div>

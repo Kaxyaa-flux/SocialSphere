@@ -1,0 +1,31 @@
+<!-- Comment Item Component -->
+<div class="comment-item" id="comment-{{ comment.id }}">
+    <a href="{% url 'profile' username=comment.author.username %}" class="comment-author-link">
+        <img
+            src="{{ comment.author.profile.profile_image.url }}"
+            alt="{{ comment.author.username }}"
+            class="comment-avatar"
+            loading="lazy"
+        >
+    </a>
+    <div class="comment-body">
+        <div class="comment-header">
+            <a href="{% url 'profile' username=comment.author.username %}" class="comment-username">
+                {{ comment.author.username }}
+            </a>
+            <time class="comment-timestamp" datetime="{{ comment.created_at|date:'c' }}">
+                {{ comment.created_at|timesince }} ago
+            </time>
+        </div>
+        <p class="comment-text">{{ comment.content }}</p>
+    </div>
+    {% if comment.author == user %}
+    <button
+        class="comment-delete-btn"
+        data-comment-id="{{ comment.id }}"
+        aria-label="Delete comment"
+    >
+        <i data-lucide="x" class="icon-xs"></i>
+    </button>
+    {% endif %}
+</div>

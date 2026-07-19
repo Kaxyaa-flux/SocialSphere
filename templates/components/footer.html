@@ -1,0 +1,53 @@
+<!-- Footer Component -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i data-lucide="globe" class="logo-icon"></i>
+                    <span class="logo-text">SocialSphere</span>
+                </div>
+                <p class="footer-description">
+                    Connect, share, and engage with people around the world. A modern social media platform built for meaningful interactions.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links-group">
+                <h4 class="footer-heading">Platform</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'landing' %}">Home</a></li>
+                    <li><a href="{% url 'register' %}">Sign Up</a></li>
+                    <li><a href="{% url 'login' %}">Log In</a></li>
+                </ul>
+            </div>
+
+            <!-- Features -->
+            <div class="footer-links-group">
+                <h4 class="footer-heading">Features</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'landing' %}#features">Posts</a></li>
+                    <li><a href="{% url 'landing' %}#features">Profiles</a></li>
+                    <li><a href="{% url 'landing' %}#features">Search</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal -->
+            <div class="footer-links-group">
+                <h4 class="footer-heading">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+                    <li><a href="{% url 'terms_of_service' %}">Terms of Service</a></li>
+                    <li><a href="{% url 'cookie_policy' %}">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">
+                &copy; 2026 SocialSphere. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>

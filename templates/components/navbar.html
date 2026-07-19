@@ -1,0 +1,74 @@
+{% load static %}
+<!-- Responsive Navigation Bar -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-container">
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="navbar-logo" aria-label="SocialSphere Home">
+            <i data-lucide="globe" class="logo-icon"></i>
+            <span class="logo-text">SocialSphere</span>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="navbar-search">
+            <form action="{% url 'search' %}" method="GET" class="search-form" id="search-form">
+                <i data-lucide="search" class="search-icon"></i>
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search users and posts..."
+                    class="search-input"
+                    id="search-input"
+                    autocomplete="off"
+                    aria-label="Search"
+                >
+                <span class="search-shortcut">Ctrl+K</span>
+            </form>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="navbar-links" id="navbar-links">
+            <a href="{% url 'home' %}" class="nav-link" aria-label="Home Feed">
+                <i data-lucide="home" class="nav-icon"></i>
+                <span class="nav-label">Home</span>
+            </a>
+            <a href="{% url 'create_post' %}" class="nav-link" aria-label="Create Post">
+                <i data-lucide="plus-square" class="nav-icon"></i>
+                <span class="nav-label">Create</span>
+            </a>
+            <a href="{% url 'search' %}" class="nav-link nav-link-mobile-search" aria-label="Search">
+                <i data-lucide="search" class="nav-icon"></i>
+                <span class="nav-label">Search</span>
+            </a>
+            <a href="#" class="nav-link nav-link-notification" aria-label="Notifications">
+                <div style="position: relative;">
+                    <i data-lucide="bell" class="nav-icon"></i>
+                    <span class="notification-badge" style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--color-danger); border-radius: 50%;"></span>
+                </div>
+                <span class="nav-label">Notifications</span>
+            </a>
+            <a href="{% url 'profile' username=user.username %}" class="nav-link" aria-label="My Profile">
+                <img
+                    src="{{ user.profile.profile_image.url }}"
+                    alt="{{ user.username }}"
+                    class="nav-avatar"
+                    loading="lazy"
+                >
+                <span class="nav-label">{{ user.username }}</span>
+            </a>
+            <a href="{% url 'settings' %}" class="nav-link" aria-label="Settings">
+                <i data-lucide="settings" class="nav-icon"></i>
+                <span class="nav-label">Settings</span>
+            </a>
+            <a href="{% url 'logout' %}" class="nav-link nav-link-logout" aria-label="Logout">
+                <i data-lucide="log-out" class="nav-icon"></i>
+                <span class="nav-label">Logout</span>
+            </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="navbar-toggle" id="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i data-lucide="menu" class="toggle-icon" id="toggle-icon-menu"></i>
+            <i data-lucide="x" class="toggle-icon toggle-icon-hidden" id="toggle-icon-close"></i>
+        </button>
+    </div>
+</nav>

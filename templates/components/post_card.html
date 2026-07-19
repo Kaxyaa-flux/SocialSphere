@@ -1,0 +1,97 @@
+{% load static %}
+<!-- Post Card Component -->
+<article class="post-card animate-on-scroll fade-up" id="post-{{ post.id }}">
+    <!-- Post Header -->
+    <div class="post-header">
+        <a href="{% url 'profile' username=post.author.username %}" class="post-author">
+            <img
+                src="{{ post.author.profile.profile_image.url }}"
+                alt="{{ post.author.username }}"
+                class="post-avatar"
+                loading="lazy"
+            >
+            <div class="post-author-info">
+                <span class="post-username">
+                    {{ post.author.username }}
+                    <span class="verified-badge" title="Verified" style="display: inline-flex;"><i data-lucide="check-circle" class="icon-xs"></i></span>
+                </span>
+                <time class="post-timestamp" datetime="{{ post.created_at|date:'c' }}">
+                    {{ post.created_at|timesince }} ago
+                </time>
+            </div>
+        </a>
+
+        {% if post.author == user %}
+        <div class="post-actions-menu">
+            <button class="post-menu-btn" aria-label="Post options" onclick="togglePostMenu(this)">
+                <i data-lucide="more-horizontal" class="icon-sm"></i>
+            </button>
+            <div class="post-menu-dropdown">
+                <a href="{% url 'edit_post' post_id=post.id %}" class="post-menu-item">
+                    <i data-lucide="edit-2" class="icon-xs"></i>
+                    <span>Edit</span>
+                </a>
+                <form action="{% url 'delete_post' post_id=post.id %}" method="POST" class="post-menu-item-form">
+                    {% csrf_token %}
+                    <button type="submit" class="post-menu-item post-menu-item-danger" onclick="return confirm('Delete this post?')">
+                        <i data-lucide="trash-2" class="icon-xs"></i>
+                        <span>Delete</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Post Content -->
+    <div class="post-content">
+        <p class="post-caption">{{ post.caption }}</p>
+        {% if post.image %}
+        <div class="post-image-container">
+            <img
+                src="{{ post.image.url }}"
+                alt="Post image by {{ post.author.username }}"
+                class="post-image"
+                loading="lazy"
+            >
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Post Footer -->
+    <div class="post-footer">
+        <div class="post-interactions">
+            <!-- Like Button -->
+            <button
+                class="interaction-btn like-btn {% if post.id in liked_post_ids %}liked{% endif %}"
+                data-post-id="{{ post.id }}"
+                aria-label="{% if post.id in liked_post_ids %}Unlike{% else %}Like{% endif %} this post"
+            >
+                <i data-lucide="heart" class="icon-sm {% if post.id in liked_post_ids %}icon-filled{% endif %}"></i>
+                <span class="like-count">{{ post.likes_count }}</span>
+            </button>
+
+            <!-- Comment Button -->
+            <a href="{% url 'post_detail' post_id=post.id %}" class="interaction-btn comment-btn" aria-label="View comments">
+                <i data-lucide="message-circle" class="icon-sm"></i>
+                <span class="comment-count">{{ post.comments_count }}</span>
+            </a>
+
+            <!-- Views (Mock) -->
+            <button class="interaction-btn view-btn" aria-label="View count">
+                <i data-lucide="bar-chart-2" class="icon-sm"></i>
+                <span class="view-count">1.2K</span>
+            </button>
+
+            <!-- Share Button (Mock) -->
+            <button class="interaction-btn share-btn" aria-label="Share post" onclick="navigator.clipboard.writeText(window.location.origin + '{% url 'post_detail' post_id=post.id %}'); const t = this.innerHTML; this.innerHTML = '<i data-lucide=\'check\' class=\'icon-sm\'></i>'; setTimeout(() => this.innerHTML = t, 2000); event.stopPropagation();">
+                <i data-lucide="share" class="icon-sm"></i>
+            </button>
+
+            <!-- Save Button (Mock) -->
+            <button class="interaction-btn save-btn" aria-label="Save post" onclick="this.classList.toggle('saved'); event.stopPropagation();">
+                <i data-lucide="bookmark" class="icon-sm"></i>
+            </button>
+        </div>
+    </div>
+</article>
