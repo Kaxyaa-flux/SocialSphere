@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home — SocialSphere{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/feed.css' %}">
+<link rel="stylesheet" href="{% static 'css/post.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="feed-layout">
+    <!-- Left Navigation Sidebar (Desktop) -->
+    <aside class="sidebar-left desktop-only">
+        <nav class="sidebar-left-nav">
+            <a href="{% url 'home' %}" class="sidebar-nav-link active">
+                <i data-lucide="home" class="nav-icon"></i> Home
+            </a>
+            <a href="{% url 'search' %}" class="sidebar-nav-link">
+                <i data-lucide="compass" class="nav-icon"></i> Explore
+            </a>
+            <a href="#" class="sidebar-nav-link">
+                <i data-lucide="bookmark" class="nav-icon"></i> Bookmarks
+            </a>
+            <a href="{% url 'profile' username=user.username %}" class="sidebar-nav-link">
+                <i data-lucide="user" class="nav-icon"></i> Profile
+            </a>
+            <a href="{% url 'settings' %}" class="sidebar-nav-link">
+                <i data-lucide="settings" class="nav-icon"></i> Settings
+            </a>
+        </nav>
+        <a href="{% url 'create_post' %}" class="btn btn-primary btn-full mt-4" style="margin-top: 1rem; padding: 12px; font-size: 16px;">Post</a>
+    </aside>
+
+    <!-- Main Feed -->
+    <div class="feed-main">
+        <!-- Create Post Card -->
+        <div class="create-post-card animate-on-scroll fade-up" id="create-post-quick">
+            <form action="{% url 'create_post' %}" method="POST" enctype="multipart/form-data" class="create-post-form">
+                {% csrf_token %}
+                <div class="create-post-header">
+                    <img
+                        src="{{ user.profile.profile_image.url }}"
+                        alt="{{ user.username }}"
+                        class="create-post-avatar"
+                        loading="lazy"
+                    >
+                    <div class="create-post-input-wrapper">
+                        {{ post_form.caption }}
+                    </div>
+                </div>
+                <div class="create-post-footer">
+                    <div class="create-post-options">
+                        <label class="create-post-option" for="quick-post-image">
+                            <i data-lucide="image" class="icon-sm"></i>
+                            <span>Photo</span>
+                            <input type="file" name="image" id="quick-post-image" accept="image/*" class="sr-only">
+                        </label>
+                        <div class="create-post-option">
+                            <i data-lucide="smile" class="icon-sm"></i>
+                            <span>Emoji</span>
+                        </div>
+                        <div class="create-post-option">
+                            <i data-lucide="file-video" class="icon-sm"></i>
+                            <span>GIF</span>
+                        </div>
+                        <div class="create-post-image-preview" id="quick-image-preview" style="display: none;">
+                            <img src="" alt="Preview" id="quick-image-preview-img">
+                            <button type="button" class="preview-remove-btn" id="quick-image-remove" aria-label="Remove image">
+                                <i data-lucide="x" class="icon-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Publish</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Posts Feed -->
+        <div class="posts-feed" id="posts-feed">
+            {% for post in posts %}
+                {% include 'components/post_card.html' with post=post %}
+            {% empty %}
+                <div class="empty-state animate-on-scroll fade-up">
+                    <i data-lucide="sparkles" class="empty-icon"></i>
+                    <h3>Your Feed is Empty!</h3>
+                    <p>Discover new content, follow interesting people, or share your very first thought with the world.</p>
+                    <a href="{% url 'create_post' %}" class="btn btn-primary">Create Post</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-right">
+        <!-- Suggested Users -->
+        {% if suggested_users %}
+        <div class="sidebar-card animate-on-scroll fade-left" id="suggested-users">
+            <h3 class="sidebar-title">Suggested for you</h3>
+            <div class="sidebar-users-list">
+                {% for suggested_user in suggested_users %}
+                    {% include 'components/user_card.html' with suggested_user=suggested_user %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Trending Posts -->
+        {% if trending_posts %}
+        <div class="sidebar-card animate-on-scroll fade-left" id="trending-posts">
+            <h3 class="sidebar-title">
+                <i data-lucide="trending-up" class="icon-sm"></i>
+                Trending
+            </h3>
+            <div class="trending-list">
+                {% for post in trending_posts %}
+                <a href="{% url 'post_detail' post_id=post.id %}" class="trending-item">
+                    <div class="trending-info">
+                        <span class="trending-author">{{ post.author.username }}</span>
+                        <span class="trending-caption">{{ post.caption|truncatewords:10 }}</span>
+                    </div>
+                    <div class="trending-stats">
+                        <i data-lucide="heart" class="icon-xs"></i>
+                        <span>{{ post.likes_count }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Footer Links -->
+        <div class="sidebar-footer">
+            <p>&copy; 2026 SocialSphere</p>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/likes.js' %}"></script>
+<script src="{% static 'js/follow.js' %}"></script>
+<script src="{% static 'js/post.js' %}"></script>
+<script src="{% static 'js/feed.js' %}"></script>
+{% endblock %}

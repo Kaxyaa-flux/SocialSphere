@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Settings — SocialSphere{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1 class="settings-title">
+                <i data-lucide="settings" class="icon-md"></i>
+                Settings
+            </h1>
+            <p class="settings-subtitle">Manage your account, profile, and security settings</p>
+        </div>
+
+        <!-- Settings Tabs -->
+        <div class="settings-tabs">
+            <button class="settings-tab {% if active_tab == 'account' %}active{% endif %}" data-tab="account">
+                <i data-lucide="user" class="icon-xs"></i>
+                Account
+            </button>
+            <button class="settings-tab {% if active_tab == 'profile' %}active{% endif %}" data-tab="profile">
+                <i data-lucide="image" class="icon-xs"></i>
+                Profile
+            </button>
+            <button class="settings-tab {% if active_tab == 'password' %}active{% endif %}" data-tab="password">
+                <i data-lucide="lock" class="icon-xs"></i>
+                Password
+            </button>
+        </div>
+
+        <!-- Account Tab -->
+        <div class="settings-panel {% if active_tab == 'account' %}active{% endif %}" id="account-panel">
+            <form method="POST" class="settings-form" id="account-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_account">
+
+                <div class="form-group">
+                    <label for="settings-username" class="form-label">Username</label>
+                    {{ user_form.username }}
+                    {% if user_form.username.errors %}
+                    <span class="form-error" role="alert">{{ user_form.username.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="settings-email" class="form-label">Email</label>
+                    {{ user_form.email }}
+                    {% if user_form.email.errors %}
+                    <span class="form-error" role="alert">{{ user_form.email.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <!-- Profile Tab -->
+        <div class="settings-panel {% if active_tab == 'profile' %}active{% endif %}" id="profile-panel">
+            <form method="POST" enctype="multipart/form-data" class="settings-form" id="profile-settings-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_profile">
+
+                <div class="form-group">
+                    <label for="edit-bio" class="form-label">Bio</label>
+                    {{ profile_form.bio }}
+                    {% if profile_form.bio.errors %}
+                    <span class="form-error" role="alert">{{ profile_form.bio.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Profile Image</label>
+                    <div class="file-upload-area" id="profile-image-upload">
+                        <img src="{{ user.profile.profile_image.url }}" alt="Current avatar" class="file-upload-preview" id="profile-image-preview">
+                        <div class="file-upload-content">
+                            <i data-lucide="upload" class="icon-md"></i>
+                            <span>Click to upload or drag and drop</span>
+                            <span class="file-upload-hint">PNG, JPG, GIF up to 5MB</span>
+                        </div>
+                        {{ profile_form.profile_image }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Banner Image</label>
+                    <div class="file-upload-area file-upload-banner" id="banner-image-upload">
+                        <img src="{{ user.profile.banner_image.url }}" alt="Current banner" class="file-upload-preview file-upload-preview-banner" id="banner-image-preview">
+                        <div class="file-upload-content">
+                            <i data-lucide="upload" class="icon-md"></i>
+                            <span>Click to upload or drag and drop</span>
+                            <span class="file-upload-hint">Recommended: 1500 x 500px</span>
+                        </div>
+                        {{ profile_form.banner_image }}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+        </div>
+
+        <!-- Password Tab -->
+        <div class="settings-panel {% if active_tab == 'password' %}active{% endif %}" id="password-panel">
+            <form method="POST" class="settings-form" id="password-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_password">
+
+                <div class="form-group">
+                    <label for="id_old_password" class="form-label">Current Password</label>
+                    <input type="password" name="old_password" class="form-input" id="id_old_password" placeholder="Enter current password" required>
+                    {% if password_form.old_password.errors %}
+                    <span class="form-error" role="alert">{{ password_form.old_password.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_new_password1" class="form-label">New Password</label>
+                    <input type="password" name="new_password1" class="form-input" id="id_new_password1" placeholder="Enter new password" required>
+                    {% if password_form.new_password1.errors %}
+                    <span class="form-error" role="alert">{{ password_form.new_password1.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_new_password2" class="form-label">Confirm New Password</label>
+                    <input type="password" name="new_password2" class="form-input" id="id_new_password2" placeholder="Confirm new password" required>
+                    {% if password_form.new_password2.errors %}
+                    <span class="form-error" role="alert">{{ password_form.new_password2.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/settings.js' %}"></script>
+{% endblock %}

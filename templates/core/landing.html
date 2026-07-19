@@ -1,0 +1,369 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SocialSphere — Connect, share, and engage with a modern social media platform built for meaningful interactions.">
+    <title>SocialSphere — Connect. Share. Engage.</title>
+
+    <!-- Google Fonts — Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+<body class="landing-body">
+
+    <!-- Landing Navbar -->
+    <nav class="landing-nav" id="landing-navbar">
+        <div class="landing-nav-container">
+            <a href="{% url 'landing' %}" class="navbar-logo" aria-label="SocialSphere">
+                <i data-lucide="globe" class="logo-icon"></i>
+                <span class="logo-text">SocialSphere</span>
+            </a>
+            <div class="landing-nav-links">
+                {% if is_authenticated %}
+                    <a href="{% url 'home' %}" class="btn btn-primary">Go to Feed</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-ghost">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ HERO ═══════════════════════════════════════════ -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge animate-on-scroll fade-down">
+                    <i data-lucide="sparkles" class="icon-xs"></i>
+                    <span>The Future of Social</span>
+                </div>
+                <h1 class="hero-title animate-on-scroll fade-right">
+                    A header that <span class="hero-title-accent">refuses</span> to be ignored
+                </h1>
+                <p class="hero-subtitle animate-on-scroll fade-right">
+                    Floating card, hard shadows, buttons that physically
+                    move. For brands with an opinion.
+                </p>
+                <div class="hero-cta animate-on-scroll fade-up">
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                        <span>Get Started Free</span>
+                        <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        <span>Explore Features</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual animate-on-scroll fade-left">
+                <div class="hero-card hero-card-1">
+                    <div class="hero-card-header">
+                        <div class="hero-card-avatar"></div>
+                        <div class="hero-card-meta">
+                            <div class="hero-card-name"></div>
+                            <div class="hero-card-time"></div>
+                        </div>
+                    </div>
+                    <div class="hero-card-body"></div>
+                    <div class="hero-card-image"></div>
+                    <div class="hero-card-actions">
+                        <div class="hero-card-action">
+                            <i data-lucide="heart" class="icon-sm"></i>
+                            <span>247</span>
+                        </div>
+                        <div class="hero-card-action">
+                            <i data-lucide="message-circle" class="icon-sm"></i>
+                            <span>32</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="hero-card-header">
+                        <div class="hero-card-avatar"></div>
+                        <div class="hero-card-meta">
+                            <div class="hero-card-name"></div>
+                            <div class="hero-card-time"></div>
+                        </div>
+                    </div>
+                    <div class="hero-card-body"></div>
+                    <div class="hero-card-actions">
+                        <div class="hero-card-action">
+                            <i data-lucide="heart" class="icon-sm"></i>
+                            <span>128</span>
+                        </div>
+                        <div class="hero-card-action">
+                            <i data-lucide="message-circle" class="icon-sm"></i>
+                            <span>15</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-floating-element hero-float-1">
+                    <i data-lucide="heart" class="icon-md"></i>
+                </div>
+                <div class="hero-floating-element hero-float-2">
+                    <i data-lucide="users" class="icon-md"></i>
+                </div>
+                <div class="hero-floating-element hero-float-3">
+                    <i data-lucide="message-circle" class="icon-md"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ FEATURES ═══════════════════════════════════════ -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll fade-up">
+                <span class="section-label">Features</span>
+                <h2 class="section-title">Everything you need to connect</h2>
+                <p class="section-subtitle">
+                    A complete social experience designed with modern tools and a beautiful interface.
+                </p>
+            </div>
+            <div class="features-grid stagger-children">
+                <div class="feature-card animate-on-scroll fade-up">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="edit-3" class="feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Create Posts</h3>
+                    <p class="feature-description">
+                        Share your thoughts with rich text posts and optional image uploads. Express yourself freely.
+                    </p>
+                </div>
+                <div class="feature-card animate-on-scroll fade-up">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="heart" class="feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Like & Engage</h3>
+                    <p class="feature-description">
+                        Show appreciation with instant likes. Engage with content that resonates with you.
+                    </p>
+                </div>
+                <div class="feature-card animate-on-scroll fade-up">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="message-circle" class="feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Comments</h3>
+                    <p class="feature-description">
+                        Join the conversation. Share your perspective on posts from people around the world.
+                    </p>
+                </div>
+                <div class="feature-card animate-on-scroll fade-up">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="user-plus" class="feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Follow System</h3>
+                    <p class="feature-description">
+                        Follow people who inspire you. Build your own community of creators and thinkers.
+                    </p>
+                </div>
+                <div class="feature-card animate-on-scroll fade-up">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="user" class="feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Rich Profiles</h3>
+                    <p class="feature-description">
+                        Customizable profiles with avatars, banners, and bios. Make your profile truly yours.
+                    </p>
+                </div>
+                <div class="feature-card animate-on-scroll fade-up">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="search" class="feature-icon"></i>
+                    </div>
+                    <h3 class="feature-title">Smart Search</h3>
+                    <p class="feature-description">
+                        Find users and discover posts instantly. Our search helps you find what matters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ WHY SOCIALSPHERE ════════════════════════════════ -->
+    <section class="why-section">
+        <div class="section-container">
+            <div class="why-grid">
+                <div class="why-content animate-on-scroll fade-right">
+                    <span class="section-label">Why SocialSphere</span>
+                    <h2 class="section-title">Built for real connections, not vanity metrics</h2>
+                    <p class="why-description">
+                        We believe social media should bring people together, not tear them apart. SocialSphere is designed with intentionality, focusing on meaningful interactions over engagement hacking.
+                    </p>
+                    <div class="why-features-list">
+                        <div class="why-feature-item">
+                            <div class="why-feature-check">
+                                <i data-lucide="check" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <h4>Privacy First</h4>
+                                <p>Your data stays yours. We use industry-standard security practices.</p>
+                            </div>
+                        </div>
+                        <div class="why-feature-item">
+                            <div class="why-feature-check">
+                                <i data-lucide="check" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <h4>Clean Experience</h4>
+                                <p>No ads, no algorithmic manipulation. Just you and your community.</p>
+                            </div>
+                        </div>
+                        <div class="why-feature-item">
+                            <div class="why-feature-check">
+                                <i data-lucide="check" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <h4>Open & Transparent</h4>
+                                <p>Built with modern open-source technologies you can trust.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-visual animate-on-scroll fade-left">
+                    <div class="why-stat-card">
+                        <i data-lucide="shield-check" class="why-stat-icon"></i>
+                        <span class="why-stat-label">Secure by Design</span>
+                    </div>
+                    <div class="why-stat-card">
+                        <i data-lucide="zap" class="why-stat-icon"></i>
+                        <span class="why-stat-label">Lightning Fast</span>
+                    </div>
+                    <div class="why-stat-card">
+                        <i data-lucide="smartphone" class="why-stat-icon"></i>
+                        <span class="why-stat-label">Fully Responsive</span>
+                    </div>
+                    <div class="why-stat-card">
+                        <i data-lucide="code" class="why-stat-icon"></i>
+                        <span class="why-stat-label">Modern Stack</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ STATISTICS ═════════════════════════════════════ -->
+    <section class="stats-section">
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll fade-up">
+                    <span class="stat-number" data-target="10000">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat-item animate-on-scroll fade-up">
+                    <span class="stat-number" data-target="50000">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Posts Shared</span>
+                </div>
+                <div class="stat-item animate-on-scroll fade-up">
+                    <span class="stat-number" data-target="200000">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Interactions</span>
+                </div>
+                <div class="stat-item animate-on-scroll fade-up">
+                    <span class="stat-number" data-target="150">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ CTA ════════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="cta-card animate-on-scroll fade-scale">
+                <h2 class="cta-title">Ready to join the community?</h2>
+                <p class="cta-subtitle">
+                    Create your free account today and start connecting with amazing people around the world.
+                </p>
+                <div class="cta-buttons">
+                    <a href="{% url 'register' %}" class="btn btn-white btn-lg">
+                        <span>Create Free Account</span>
+                        <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    {% include 'components/footer.html' %}
+
+    <!-- Scripts -->
+    <script src="{% static 'js/app.js' %}"></script>
+    <script>
+        // Animate stat numbers on scroll
+        const observerOptions = { threshold: 0.5 };
+        
+        // Disappearing Scrolling Header
+        const landingNavbar = document.getElementById('landing-navbar');
+        let landingLastScrollY = window.scrollY;
+        
+        if (landingNavbar) {
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                if (currentScrollY > landingLastScrollY && currentScrollY > 50) {
+                    landingNavbar.classList.add('landing-nav--hidden');
+                } else {
+                    landingNavbar.classList.remove('landing-nav--hidden');
+                }
+                landingLastScrollY = currentScrollY;
+            }, { passive: true });
+        }
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.dataset.target);
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                stat.textContent = target.toLocaleString();
+                                clearInterval(timer);
+                            } else {
+                                stat.textContent = Math.floor(current).toLocaleString();
+                            }
+                        }, 16);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // Fade-in animation on scroll
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card, .why-feature-item, .stat-item').forEach(el => {
+            el.classList.add('fade-in');
+            fadeObserver.observe(el);
+        });
+    </script>
+</body>
+</html>

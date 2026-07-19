@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profile_user.username }} — SocialSphere{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/post.css' %}">
+{% endblock %}
+
+{% block main_class %}profile-main-content{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <!-- Cover Banner -->
+    <div class="profile-banner">
+        <img
+            src="{{ profile.banner_image.url }}"
+            alt="{{ profile_user.username }}'s banner"
+            class="banner-image"
+            loading="lazy"
+        >
+        <div class="banner-overlay"></div>
+    </div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+
+            <!-- Avatar -->
+            <div class="profile-avatar-wrapper">
+                <div class="profile-avatar-ring">
+                    <img
+                        src="{{ profile.profile_image.url }}"
+                        alt="{{ profile_user.username }}"
+                        class="profile-avatar"
+                        loading="lazy"
+                    >
+                </div>
+                <span class="avatar-online-indicator" title="Online"></span>
+            </div>
+
+            <!-- Info + Actions -->
+            <div class="profile-info">
+                <div class="profile-top-row">
+                    <div class="profile-name-block">
+                        <h1 class="profile-username">
+                            {{ profile_user.username }}
+                            <span class="profile-verified-badge" title="Verified">
+                                <i data-lucide="badge-check" class="icon-sm"></i>
+                            </span>
+                        </h1>
+                        {% if profile_user.get_full_name %}
+                        <p class="profile-realname">{{ profile_user.get_full_name }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="profile-actions">
+                        {% if profile_user == user %}
+                            <a href="{% url 'settings' %}" class="btn btn-profile-edit">
+                                <i data-lucide="edit-3" class="icon-xs"></i>
+                                <span>Edit Profile</span>
+                            </a>
+                        {% else %}
+                            <button
+                                class="btn btn-sm follow-btn {% if is_following %}btn-profile-following{% else %}btn-profile-follow{% endif %}"
+                                data-user-id="{{ profile_user.id }}"
+                                id="profile-follow-btn"
+                            >
+                                {% if is_following %}
+                                    <i data-lucide="user-check" class="icon-xs"></i>
+                                    <span>Following</span>
+                                {% else %}
+                                    <i data-lucide="user-plus" class="icon-xs"></i>
+                                    <span>Follow</span>
+                                {% endif %}
+                            </button>
+                            <button class="btn btn-profile-message">
+                                <i data-lucide="mail" class="icon-xs"></i>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if profile.bio %}
+                <p class="profile-bio">{{ profile.bio }}</p>
+                {% else %}
+                <p class="profile-bio profile-bio-empty">
+                    <i data-lucide="feather" class="icon-xs"></i>
+                    No bio yet.
+                </p>
+                {% endif %}
+
+                <div class="profile-meta-row">
+                    <span class="profile-meta-item">
+                        <i data-lucide="map-pin" class="icon-xs"></i>
+                        <span>India</span>
+                    </span>
+                    <span class="profile-meta-item">
+                        <i data-lucide="briefcase" class="icon-xs"></i>
+                        <span>Developer</span>
+                    </span>
+                    <span class="profile-meta-item">
+                        <i data-lucide="calendar" class="icon-xs"></i>
+                        <span>Joined {{ profile_user.date_joined|date:"F Y" }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="profile-stats-grid">
+            <div class="stat-card">
+                <i data-lucide="layout-grid" class="stat-card-icon"></i>
+                <span class="stat-card-value">{{ profile.posts_count }}</span>
+                <span class="stat-card-label">Posts</span>
+            </div>
+            <div class="stat-card">
+                <i data-lucide="users" class="stat-card-icon"></i>
+                <span class="stat-card-value" id="followers-count">{{ profile.followers_count }}</span>
+                <span class="stat-card-label">Followers</span>
+            </div>
+            <div class="stat-card">
+                <i data-lucide="user-check" class="stat-card-icon"></i>
+                <span class="stat-card-value">{{ profile.following_count }}</span>
+                <span class="stat-card-label">Following</span>
+            </div>
+            <div class="stat-card">
+                <i data-lucide="heart" class="stat-card-icon"></i>
+                <span class="stat-card-value">--</span>
+                <span class="stat-card-label">Likes</span>
+            </div>
+        </div>
+
+        <!-- Posts Tab -->
+        <div class="profile-content">
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="posts">
+                    <i data-lucide="grid" class="icon-xs"></i>
+                    <span>Posts</span>
+                </button>
+            </div>
+
+            <div class="profile-posts" id="posts-tab">
+                {% if posts %}
+                    {% for post in posts %}
+                        {% include 'components/post_card.html' with post=post %}
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state animate-on-scroll fade-up">
+                        <i data-lucide="camera" class="empty-icon"></i>
+                        <h3>No posts yet</h3>
+                        {% if profile_user == user %}
+                        <p>Share your first post with the world!</p>
+                        <a href="{% url 'create_post' %}" class="btn btn-primary">Create Post</a>
+                        {% else %}
+                        <p>{{ profile_user.username }} has not posted anything yet.</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/likes.js' %}"></script>
+<script src="{% static 'js/follow.js' %}"></script>
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

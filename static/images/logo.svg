@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="none">
+  <circle cx="20" cy="20" r="16" stroke="#2563EB" stroke-width="2.5" fill="none"/>
+  <path d="M20 6 C28 6 34 12 34 20 C34 28 28 34 20 34" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M8 20 L32 20" stroke="#2563EB" stroke-width="1.5" opacity="0.5"/>
+  <path d="M20 6 L20 34" stroke="#2563EB" stroke-width="1.5" opacity="0.5"/>
+  <ellipse cx="20" cy="20" rx="10" ry="16" stroke="#2563EB" stroke-width="1.5" opacity="0.4" transform="rotate(0 20 20)"/>
+  <text x="46" y="27" font-family="Inter, sans-serif" font-weight="700" font-size="18" fill="#0F172A">SocialSphere</text>
+</svg>

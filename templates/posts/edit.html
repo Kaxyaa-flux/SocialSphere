@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Post — SocialSphere{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/post.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="create-page">
+    <div class="create-container">
+        <div class="create-header">
+            <h1 class="create-title">Edit Post</h1>
+            <a href="{% url 'post_detail' post_id=post.id %}" class="btn btn-ghost btn-sm">
+                <i data-lucide="x" class="icon-sm"></i>
+                Cancel
+            </a>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="create-form" id="edit-post-form">
+            {% csrf_token %}
+
+            <div class="create-author">
+                <img
+                    src="{{ user.profile.profile_image.url }}"
+                    alt="{{ user.username }}"
+                    class="create-avatar"
+                    loading="lazy"
+                >
+                <span class="create-username">{{ user.username }}</span>
+            </div>
+
+            <div class="form-group">
+                {{ form.caption }}
+                <div class="caption-counter">
+                    <span id="caption-count">{{ post.caption|length }}</span> / 2000
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Photo</label>
+                <div class="file-upload-area" id="post-image-upload">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="Current image" class="file-upload-preview" id="post-image-preview">
+                    <button type="button" class="preview-remove-btn" id="post-image-remove" aria-label="Remove image">
+                        <i data-lucide="x" class="icon-sm"></i>
+                    </button>
+                    {% else %}
+                    <div class="file-upload-content" id="post-upload-content">
+                        <i data-lucide="image-plus" class="icon-lg"></i>
+                        <span>Click to upload or drag and drop</span>
+                        <span class="file-upload-hint">PNG, JPG, GIF up to 10MB</span>
+                    </div>
+                    <img src="" alt="Preview" class="file-upload-preview" id="post-image-preview" style="display: none;">
+                    <button type="button" class="preview-remove-btn" id="post-image-remove" style="display: none;" aria-label="Remove image">
+                        <i data-lucide="x" class="icon-sm"></i>
+                    </button>
+                    {% endif %}
+                    {{ form.image }}
+                </div>
+            </div>
+
+            <div class="create-actions">
+                <a href="{% url 'post_detail' post_id=post.id %}" class="btn btn-ghost">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i data-lucide="check" class="icon-sm"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/post.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,294 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Responsive Breakpoints
+   Tablet: ≤ 1024px  |  Mobile: ≤ 768px  |  Small: ≤ 480px
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════ TABLET (≤ 1024px) ═══════════════════ */
+@media (max-width: 1024px) {
+    /* Feed Layout — collapse right sidebar on tablet */
+    .feed-layout {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .sidebar-right {
+        display: none;
+    }
+
+    .feed-main {
+        max-width: 100%;
+    }
+
+    /* Landing Hero */
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-8);
+    }
+
+    .hero-subtitle {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-cta {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        height: 320px;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .hero-card {
+        width: 260px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why Section */
+    .why-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-12);
+    }
+
+    /* Stats */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-8);
+    }
+}
+
+/* ═══════════════════ MOBILE (≤ 768px) ═══════════════════ */
+@media (max-width: 768px) {
+    /* Navbar */
+    .navbar-search {
+        display: none;
+    }
+
+    .nav-link-mobile-search {
+        display: flex;
+    }
+
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-links {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: column;
+        background-color: var(--bg-card);
+        padding: var(--space-6);
+        gap: var(--space-2);
+        transform: translateX(100%);
+        transition: transform var(--transition-slow);
+        z-index: 99;
+        overflow-y: auto;
+    }
+
+    .navbar-links.active {
+        transform: translateX(0);
+    }
+
+    .nav-link {
+        padding: var(--space-3) var(--space-4);
+        font-size: var(--text-base);
+        border-radius: var(--radius-lg);
+    }
+
+    .nav-label {
+        display: inline;
+    }
+
+    /* Feed */
+    .feed-layout {
+        grid-template-columns: 1fr;
+        padding: 0 var(--space-4);
+    }
+
+    .desktop-only {
+        display: none !important;
+    }
+
+    /* Post */
+    .post-header {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .post-content {
+        padding: 0 var(--space-4);
+    }
+
+    .post-image-container {
+        margin: 0 calc(-1 * var(--space-4));
+    }
+
+    .post-footer {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    /* Profile */
+    .profile-banner {
+        height: 160px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: -48px;
+        gap: var(--space-4);
+    }
+
+    .profile-avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .profile-info {
+        padding-top: 0;
+    }
+
+    .profile-top-row {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .profile-stats {
+        justify-content: center;
+    }
+
+    /* Hero */
+    .hero-title {
+        font-size: var(--text-3xl);
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .hero-section {
+        padding-top: calc(var(--navbar-height) + var(--space-12));
+        padding-bottom: var(--space-12);
+    }
+
+    /* Features */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: var(--text-2xl);
+    }
+
+    /* Landing Sections */
+    .features-section,
+    .why-section,
+    .cta-section {
+        padding: var(--space-16) 0;
+    }
+
+    .why-visual {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* CTA */
+    .cta-card {
+        padding: var(--space-10) var(--space-6);
+    }
+
+    .cta-title {
+        font-size: var(--text-2xl);
+    }
+
+    /* Settings */
+    .settings-tabs {
+        flex-direction: column;
+    }
+
+    .settings-panel {
+        padding: var(--space-5);
+    }
+
+    /* Create Post */
+    .create-container {
+        padding: var(--space-5);
+    }
+
+    /* Search */
+    .search-page,
+    .detail-page,
+    .create-page {
+        padding: 0 var(--space-4);
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    /* Messages */
+    .messages-container {
+        left: var(--space-4);
+        right: var(--space-4);
+        max-width: none;
+    }
+}
+
+/* ═══════════════════ SMALL (≤ 480px) ═══════════════════ */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: var(--text-2xl);
+    }
+
+    .hero-subtitle {
+        font-size: var(--text-base);
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-lg {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .auth-card {
+        padding: var(--space-6);
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .why-visual {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-stats {
+        gap: var(--space-6);
+    }
+
+    .create-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+    }
+}

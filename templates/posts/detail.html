@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.author.username }}'s Post — SocialSphere{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/post.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+    <div class="detail-container">
+        <!-- Back Link -->
+        <a href="{% url 'home' %}" class="back-link">
+            <i data-lucide="arrow-left" class="icon-sm"></i>
+            <span>Back to feed</span>
+        </a>
+
+        <!-- Post -->
+        <article class="post-card post-card-detail" id="post-{{ post.id }}">
+            <!-- Post Header -->
+            <div class="post-header">
+                <a href="{% url 'profile' username=post.author.username %}" class="post-author">
+                    <img
+                        src="{{ post.author.profile.profile_image.url }}"
+                        alt="{{ post.author.username }}"
+                        class="post-avatar"
+                        loading="lazy"
+                    >
+                    <div class="post-author-info">
+                        <span class="post-username">{{ post.author.username }}</span>
+                        <time class="post-timestamp" datetime="{{ post.created_at|date:'c' }}">
+                            {{ post.created_at|date:'M d, Y \a\t g:i A' }}
+                        </time>
+                    </div>
+                </a>
+
+                {% if post.author == user %}
+                <div class="post-actions-menu">
+                    <button class="post-menu-btn" aria-label="Post options" onclick="togglePostMenu(this)">
+                        <i data-lucide="more-horizontal" class="icon-sm"></i>
+                    </button>
+                    <div class="post-menu-dropdown">
+                        <a href="{% url 'edit_post' post_id=post.id %}" class="post-menu-item">
+                            <i data-lucide="edit-2" class="icon-xs"></i>
+                            <span>Edit</span>
+                        </a>
+                        <form action="{% url 'delete_post' post_id=post.id %}" method="POST" class="post-menu-item-form">
+                            {% csrf_token %}
+                            <button type="submit" class="post-menu-item post-menu-item-danger" onclick="return confirm('Delete this post?')">
+                                <i data-lucide="trash-2" class="icon-xs"></i>
+                                <span>Delete</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Post Content -->
+            <div class="post-content">
+                <p class="post-caption">{{ post.caption }}</p>
+                {% if post.image %}
+                <div class="post-image-container">
+                    <img
+                        src="{{ post.image.url }}"
+                        alt="Post image by {{ post.author.username }}"
+                        class="post-image"
+                        loading="lazy"
+                    >
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Post Footer -->
+            <div class="post-footer">
+                <div class="post-interactions">
+                    <button
+                        class="interaction-btn like-btn {% if post.id in liked_post_ids %}liked{% endif %}"
+                        data-post-id="{{ post.id }}"
+                        aria-label="{% if post.id in liked_post_ids %}Unlike{% else %}Like{% endif %} this post"
+                    >
+                        <i data-lucide="heart" class="icon-sm {% if post.id in liked_post_ids %}icon-filled{% endif %}"></i>
+                        <span class="like-count">{{ post.likes_count }}</span>
+                    </button>
+                    <span class="interaction-btn">
+                        <i data-lucide="message-circle" class="icon-sm"></i>
+                        <span class="comment-count-total">{{ post.comments_count }}</span>
+                    </span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Comments Section -->
+        <div class="comments-section" id="comments-section">
+            <h2 class="comments-title">Comments</h2>
+
+            <!-- Add Comment Form -->
+            <form class="comment-form" id="comment-form" data-post-id="{{ post.id }}">
+                {% csrf_token %}
+                <img
+                    src="{{ user.profile.profile_image.url }}"
+                    alt="{{ user.username }}"
+                    class="comment-form-avatar"
+                    loading="lazy"
+                >
+                {{ comment_form.content }}
+                <button type="submit" class="btn btn-primary btn-sm comment-submit-btn" id="comment-submit">
+                    <i data-lucide="send" class="icon-xs"></i>
+                </button>
+            </form>
+
+            <!-- Comments List -->
+            <div class="comments-list" id="comments-list">
+                {% for comment in post.comments.all %}
+                    {% include 'components/comment_item.html' with comment=comment %}
+                {% empty %}
+                    <div class="empty-state empty-state-sm" id="no-comments">
+                        <i data-lucide="message-circle" class="empty-icon-sm"></i>
+                        <p>No comments yet. Be the first to share your thoughts!</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/likes.js' %}"></script>
+<script src="{% static 'js/comments.js' %}"></script>
+{% endblock %}
